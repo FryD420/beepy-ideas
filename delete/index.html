@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your Beepies account</title>
+<style>
+  :root { --cream:#fff8ec; --ink:#2d2a26; --sage:#4A9450; --navy:#1f2a5c; --pink:#f08a8a; --card:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--cream); color: var(--ink); font: 17px/1.5 "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { font-size: 34px; margin: 4px 0 6px; color: var(--navy); text-align:center; }
+  .bubble { background: var(--card); border-radius: 18px; padding: 16px 18px; margin: 18px 0; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .bubble[hidden] { display:none; }
+  .bubble h2 { margin: 0 0 8px; font-size: 24px; color: var(--navy); }
+  label { display:block; font-weight: 700; margin: 16px 0 6px; color: var(--navy); }
+  input { width:100%; font: inherit; padding: 12px 14px; border: 2px solid #e2d8c6; border-radius: 12px; background: #fff; }
+  input:focus { outline: none; border-color: var(--sage); }
+  button { font-family: inherit; font-weight: 700; color:#fff; border:0; border-radius: 14px; cursor:pointer; }
+  button.go { width:100%; margin-top: 22px; padding: 16px; font-size: 20px; background: var(--sage); }
+  button.alert { display:block; margin: 14px auto 0; padding: 8px 16px; font-size: 14px; background: #c95f5f; }
+  button:disabled { opacity:.5; cursor: not-allowed; }
+  .msg { margin-top: 12px; text-align:center; font-weight:600; min-height: 1.5em; color: #b3261e; }
+  .lost { font-size: 13px; color: #6d665c; text-align:center; margin: 14px 0 0; }
+  .lost a { color: var(--navy); }
+  .small { font-size: 13px; color: #6d665c; text-align:center; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Beepies</h1>
+
+  <section id="s1" class="bubble">
+    <h2>Delete your account?</h2>
+    <p>This will delete your town, all your Beepies, and everything you have collected.</p>
+    <button type="button" class="go keep">Keep my account</button>
+    <button type="button" class="alert" id="to2">Continue</button>
+    <p class="lost">Lost your code? Email <a href="mailto:support@beepiesgame.com?subject=Lost%20code%20-%20delete%20my%20Beepies%20account">support@beepiesgame.com</a></p>
+  </section>
+
+  <section id="s2" class="bubble" hidden>
+    <h2>Are you sure?</h2>
+    <p>After 7 days this can NOT be undone. Your Beepies will be gone for good.</p>
+    <button type="button" class="go keep">Keep my account</button>
+    <button type="button" class="alert" id="to3">Yes, I'm sure</button>
+  </section>
+
+  <section id="s3" class="bubble" hidden>
+    <h2>Last check</h2>
+    <p>To delete your account, type your player name below:</p>
+    <label for="code">Your private player code (in the app, under Settings):</label>
+    <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXX-XXX-XXX">
+    <label for="name">Your player name:</label>
+    <input id="name" type="text" autocomplete="off" spellcheck="false" maxlength="20">
+    <p class="lost">Lost your code? Email <a href="mailto:support@beepiesgame.com?subject=Lost%20code%20-%20delete%20my%20Beepies%20account">support@beepiesgame.com</a></p>
+    <button type="button" class="go keep">Keep my account</button>
+    <button type="button" class="alert" id="delete" disabled>Delete my account</button>
+    <div class="msg" id="msg" role="alert"></div>
+  </section>
+
+  <section id="done" class="bubble" hidden>
+    <h2 id="doneTitle"></h2>
+    <p id="doneBody"></p>
+    <button type="button" class="go" id="ok">OK</button>
+  </section>
+
+  <p class="small">Beepies is a game in the works by FryD42. <a href="/privacy/">Privacy policy</a></p>
+  <footer class="small" style="margin-top:6px">&copy; 2026 FryD42. Beepies&trade; is a trademark of FryD42.</footer>
+</div>
+<script src="delete.js"></script>
+</body>
+</html>
