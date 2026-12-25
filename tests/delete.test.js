@@ -61,6 +61,7 @@ test("screen 3 has the name field and the code field, and Delete stays off until
   assert.equal(canSubmit("Fry Dee", "BX7-4KQ-M2P"), false);
   assert.equal(canSubmit("Abcdefghijklm", "BX7-4KQ-M2P"), false);
   assert.equal(canSubmit(null, "BX7-4KQ-M2P"), false);
+  assert.equal(canSubmit("12345", "BX7-4KQ-M2P"), false); // the server never accepts a name with no letter
   assert.equal(normaliseCode(" bx7-4kq-m2p "), "BX74KQM2P");
   assert.equal(normaliseCode(123), "");
 });

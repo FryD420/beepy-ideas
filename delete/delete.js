@@ -43,7 +43,7 @@ function normaliseCode(raw) {
 
 function canSubmit(name, code) {
   var n = typeof name === "string" ? name.trim() : "";
-  return /^[A-Za-z0-9]{3,12}$/.test(n) && normaliseCode(code).length === CODE_LENGTH;
+  return /^[A-Za-z0-9]{3,12}$/.test(n) && /[A-Za-z]/.test(n) && normaliseCode(code).length === CODE_LENGTH;
 }
 
 // Answers: {kind:"done", deleteAtMs} | {kind:"not_found"} | {kind:"slow_down"} | {kind:"offline"}.

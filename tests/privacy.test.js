@@ -42,3 +42,10 @@ test("both pages carry the site footer and kid-friendly words only", () => {
     for (const w of BANNED_WHOLE) assert.ok(!new RegExp("(^|[^a-z])" + w + "($|[^a-z])").test(t), f + " banned word: " + w);
   }
 });
+
+test("privacy tells kids about the hashed IP kept up to an hour, in both the connection and retention sections", () => {
+  const s = "we keep a scrambled, one-way fingerprint of their internet address, with a count and a start time, for up to one hour. We only use it to stop people guessing codes. It cannot be turned back into the address.";
+  assert.ok(text.includes(s));
+  const k = text.indexOf("How long we keep it");
+  assert.ok(text.indexOf("scrambled fingerprint of an internet address", k) > k);
+});
