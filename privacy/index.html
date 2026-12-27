@@ -62,14 +62,13 @@
 <p>A few small preferences (like "Fast scans" and which way you last turned your town) are saved only on your phone. They are never sent to us.</p>
 
 <h2>The camera</h2>
-<p>Beepies uses your camera only while the scan screen is open, to read barcodes. Reading the barcode happens on your phone, using Google's ML Kit barcode scanner built into the app. The camera picture is never saved and never sent to us or anyone else. Only the barcode number goes to our server.</p>
-<p>Google's ML Kit may send Google some basic information about how the scanner is working, like how fast it ran, the app's version and your phone's model and Android version, so Google can keep the scanner working well. This never includes the camera picture.</p>
+<p>Beepies uses your camera only while the scan screen is open, to read barcodes. Reading the barcode happens on your phone, using Google's ML Kit barcode scanner built into the app. The camera picture is never saved and never sent to us or anyone else. Only the barcode number goes to our server. See "Google's barcode scanner (ML Kit)" below for what the scanner itself sends Google.</p>
 
 <h2>Bluetooth and location permissions</h2>
 <p>We are building a "find a nearby phone" feature, for battling a friend in person. It would use Bluetooth to notice another phone close by. The regular Beepies app does not ask for Bluetooth, "Nearby devices" or location permissions. Test versions that we share with our testers include an early version of this feature, so they may ask for the "Nearby devices" permission (and promise Android they will never use Bluetooth to work out where you are). On Android 10 and 11, Android requires the location permission for any Bluetooth scanning, so a test version may ask for it there. Beepies never reads, saves or sends your location on any phone.</p>
 
 <h2>Google's barcode scanner (ML Kit)</h2>
-<p>The barcode reader inside Beepies is Google's ML Kit. Google says ML Kit sends Google some technical information to keep it working and to improve it: information about the device and the app, a device identifier, how fast the scanner ran, its settings and version, and error codes. Google says this information is sent securely and is not passed to other companies. It does not include the camera picture or the barcode. You can read Google's own page here: <a href="https://developers.google.com/ml-kit/android-data-disclosure">https://developers.google.com/ml-kit/android-data-disclosure</a></p>
+<p>The barcode reader inside Beepies is Google's ML Kit. Google says ML Kit sends Google some technical information to keep it working and to improve it: information about the device and the app, a random number for this install of the app (Google says it is not meant to identify you or your phone), how fast the scanner ran, its settings and version, and error codes. Google says this information is sent securely and is not passed to other companies. It does not include the camera picture or the barcode. You can read Google's own page here: <a href="https://developers.google.com/ml-kit/android-data-disclosure">https://developers.google.com/ml-kit/android-data-disclosure</a></p>
 
 <h2>Connecting to our server</h2>
 <p>Your phone talks to our game server over an encrypted connection (HTTPS). The connection runs through Cloudflare, a company that carries the traffic to our server and protects it. Like any internet connection, Cloudflare and our server see your internet (IP) address while your phone is connected. Our game server's own logs do not record players' IP addresses. Cloudflare handles that information under its own privacy policy: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></p>
@@ -85,7 +84,7 @@
 <ul>
 <li>We do not show ads.</li>
 <li>We do not sell anything inside the game.</li>
-<li>We do not use analytics or tracking tools.</li>
+<li>We do not use analytics or tracking tools of our own.</li>
 <li>We do not sell, rent or trade your information, and we do not share it for marketing.</li>
 <li>There is no chat and no way to send messages to other players.</li>
 <li>We do not read your location, contacts, photos or files.</li>
